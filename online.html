@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>Say Less — Online</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+
+  <div class="top-bar" id="room-header" style="display:none;">
+    <span>Room <strong id="header-room-code"></strong></span>
+    <span id="header-round-info"></span>
+  </div>
+
+  <!-- LANDING: create or join -->
+  <section id="screen-landing" class="screen active">
+    <h1>SAY LESS</h1>
+    <p class="tagline">Online multiplayer — up to 4 players, each on your own device.</p>
+
+    <div class="panel">
+      <label class="field-label">Your Name</label>
+      <input type="text" id="player-name-input" placeholder="Your name" maxlength="20" />
+    </div>
+
+    <div class="win-options" style="margin-bottom:16px;">
+      <button class="win-opt selected" id="tab-create">Create Room</button>
+      <button class="win-opt" id="tab-join">Join Room</button>
+    </div>
+
+    <div class="panel" id="create-panel">
+      <label class="field-label">Packs</label>
+      <div class="pack-list" id="pack-list"></div>
+      <div class="after-dark-box">
+        <div class="pack-toggle" id="afterdark-toggle">
+          <span><span class="swatch" style="background:#a21caf"></span>After Dark <strong>(18+)</strong></span>
+          <span class="switch" id="afterdark-switch"></span>
+        </div>
+        <p class="warn">Contains spicy/NSFW-toned prompts. Off by default.</p>
+      </div>
+      <label class="field-label" style="margin-top:16px;">Win Condition</label>
+      <div class="win-options">
+        <button class="win-opt selected" data-win="aura7">First to 7 Aura</button>
+        <button class="win-opt" data-win="rounds">Fixed rounds</button>
+      </div>
+      <button class="btn-primary" id="create-room-btn" style="margin-top:16px;">Create Room</button>
+    </div>
+
+    <div class="panel" id="join-panel" style="display:none;">
+      <label class="field-label">Room Code</label>
+      <input type="text" id="join-code-input" placeholder="ABCD12" maxlength="6" style="text-transform:uppercase;" />
+      <button class="btn-primary" id="join-room-btn" style="margin-top:12px;">Join Room</button>
+    </div>
+
+    <p class="error-text" id="landing-error"></p>
+    <p class="hint"><a href="index.html">← Play locally on one device instead</a></p>
+  </section>
+
+  <!-- LOBBY -->
+  <section id="screen-lobby" class="screen">
+    <h1 style="font-size:1.4rem;">Lobby</h1>
+    <div class="panel">
+      <label class="field-label">Room Code — share this link</label>
+      <div class="room-code-display" id="room-code-display"></div>
+      <button class="btn-secondary btn-small" id="copy-link-btn">Copy invite link</button>
+    </div>
+    <div class="panel">
+      <label class="field-label">Players (<span id="lobby-player-count"></span>/4)</label>
+      <div class="scoreboard" id="lobby-players"></div>
+    </div>
+    <div id="lobby-host-controls">
+      <button class="btn-primary" id="start-game-btn">Start Game</button>
+      <p class="hint" id="lobby-start-hint"></p>
+    </div>
+    <div id="lobby-waiting" class="pass-screen" style="display:none;">
+      <p>Waiting for the host to start the game…</p>
+    </div>
+    <p class="error-text" id="lobby-error"></p>
+  </section>
+
+  <!-- VIBE CHOICE -->
+  <section id="screen-vibe-choice" class="screen">
+    <div id="vibe-choice-judge">
+      <p class="hint">Pick one of these 3 Vibe Cards — the other two go back into the deck.</p>
+      <div id="vibe-choice-grid" class="vibe-choice-grid"></div>
+    </div>
+    <div id="vibe-choice-waiting" class="pass-screen" style="display:none;">
+      <div class="icon">🃏</div>
+      <p>Waiting for <strong id="vibe-choice-judge-name"></strong> to pick a Vibe Card…</p>
+    </div>
+  </section>
+
+  <!-- SUBMITTING -->
+  <section id="screen-submitting" class="screen">
+    <div id="submit-vibe-card" class="vibe-card" style="font-size:1.05rem;">
+      <div class="badge" id="submit-vibe-badge"></div>
+      <div id="submit-vibe-text"></div>
+    </div>
+
+    <div id="submit-judge-waiting" class="pass-screen" style="display:none;">
+      <div class="icon">⏳</div>
+      <p>Waiting for players to submit… <span id="submit-progress"></span></p>
+    </div>
+
+    <div id="submit-done-waiting" class="pass-screen" style="display:none;">
+      <div class="icon">✅</div>
+      <p>Submitted! Waiting for the rest…</p>
+    </div>
+
+    <div id="submit-hand-area" style="display:none;">
+      <p class="hint" id="submit-hint"></p>
+      <div id="submit-hand"></div>
+      <button class="btn-primary" id="confirm-submit-btn" disabled>Confirm submission</button>
+    </div>
+  </section>
+
+  <!-- JUDGING -->
+  <section id="screen-judging" class="screen">
+    <div class="vibe-card" style="font-size:1.05rem;">
+      <div id="judging-vibe-text"></div>
+    </div>
+    <div id="judging-judge-view">
+      <p class="hint">Tap the funniest one.</p>
+      <div id="submissions-list"></div>
+    </div>
+    <div id="judging-waiting" class="pass-screen" style="display:none;">
+      <div class="icon">⚖️</div>
+      <p>Waiting for <strong id="judging-judge-name"></strong> to judge…</p>
+    </div>
+  </section>
+
+  <!-- ROUND RESULT -->
+  <section id="screen-round-result" class="screen">
+    <div class="winner-banner">
+      <div class="trophy">🏆</div>
+      <h2 id="round-winner-name"></h2>
+      <p id="round-winner-text"></p>
+    </div>
+    <div class="scoreboard" id="round-scoreboard"></div>
+    <button class="btn-primary" id="next-round-btn">Next round</button>
+    <div id="round-result-waiting" class="pass-screen" style="display:none;">
+      <p>Waiting for the host to continue…</p>
+    </div>
+  </section>
+
+  <!-- GAME OVER -->
+  <section id="screen-game-over" class="screen">
+    <div class="winner-banner">
+      <div class="trophy">👑</div>
+      <h2 id="final-winner-name"></h2>
+      <p>wins Say Less!</p>
+    </div>
+    <div class="scoreboard" id="final-scoreboard"></div>
+    <button class="btn-primary" id="play-again-btn">Play again</button>
+    <div id="game-over-waiting" class="pass-screen" style="display:none;">
+      <p>Waiting for the host to start a new game…</p>
+    </div>
+  </section>
+
+</div>
+
+<script src="cards.js"></script>
+<script src="shared/gameLogic.js"></script>
+<script src="online.js"></script>
+</body>
+</html>

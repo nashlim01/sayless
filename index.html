@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>Say Less</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- SETUP -->
+  <section id="screen-setup" class="screen active">
+    <h1>SAY LESS</h1>
+    <p class="tagline">A fill-in-the-blank party game. Pick your packs, add your crew, go.</p>
+
+    <div class="panel">
+      <label class="field-label">Players</label>
+      <div id="player-list"></div>
+      <div class="player-row">
+        <input type="text" id="player-name-input" placeholder="Player name" maxlength="20" />
+        <button class="btn-secondary btn-small" id="add-player-btn">Add</button>
+      </div>
+      <p class="hint" id="player-hint">Add at least 3 players.</p>
+    </div>
+
+    <div class="panel">
+      <label class="field-label">Packs</label>
+      <div class="pack-list" id="pack-list"></div>
+
+      <div class="after-dark-box">
+        <div class="pack-toggle" id="afterdark-toggle">
+          <span><span class="swatch" style="background:#a21caf"></span>After Dark <strong>(18+)</strong></span>
+          <span class="switch" id="afterdark-switch"></span>
+        </div>
+        <p class="warn">Contains spicy/NSFW-toned prompts. Off by default — flip on only if everyone playing is 18+ and okay with it.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <label class="field-label">Win Condition</label>
+      <div class="win-options">
+        <button class="win-opt selected" data-win="aura7">First to 7 Aura</button>
+        <button class="win-opt" data-win="rounds">Fixed rounds</button>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="start-game-btn">Start Game</button>
+    <p class="error-text" id="setup-error"></p>
+    <p class="hint"><a href="online.html">Play online instead — room link, up to 4 players →</a></p>
+  </section>
+
+  <!-- PASS TO JUDGE -->
+  <section id="screen-pass-judge" class="screen">
+    <div class="pass-screen">
+      <div class="icon">🔄</div>
+      <h2>Pass the device to <span id="pass-judge-name"></span></h2>
+      <p>You're the judge this round.</p>
+      <button class="btn-primary" id="reveal-judge-btn">I'm ready — draw 3 Vibe Cards</button>
+    </div>
+  </section>
+
+  <!-- JUDGE REVEAL -->
+  <section id="screen-judge-reveal" class="screen">
+    <div class="top-bar">
+      <span>Round <span id="judge-round-num"></span></span>
+      <span><span id="judge-name-label"></span> is judging</span>
+    </div>
+
+    <div id="vibe-choice-stage">
+      <p class="hint">Pick one of these 3 Vibe Cards — the other two go back into the deck.</p>
+      <div id="vibe-choice-grid" class="vibe-choice-grid"></div>
+    </div>
+
+    <div id="vibe-revealed-stage" class="hidden-stage">
+      <div class="vibe-card">
+        <div class="badge" id="judge-vibe-badge"></div>
+        <div id="judge-vibe-text"></div>
+      </div>
+      <p class="hint">Read it out loud, then pass the device to start collecting answers.</p>
+      <button class="btn-primary" id="start-submissions-btn">Pass device to start submissions</button>
+    </div>
+  </section>
+
+  <!-- PASS TO PLAYER -->
+  <section id="screen-pass-player" class="screen">
+    <div class="pass-screen">
+      <div class="icon">🤫</div>
+      <h2>Pass the device to <span id="pass-player-name"></span></h2>
+      <p>Everyone else look away!</p>
+      <button class="btn-primary" id="reveal-hand-btn">I'm ready — show my hand</button>
+    </div>
+  </section>
+
+  <!-- PLAYER SUBMIT -->
+  <section id="screen-submit" class="screen">
+    <div class="top-bar">
+      <span id="submit-player-name"></span>
+      <span id="submit-progress"></span>
+    </div>
+    <div class="vibe-card" style="font-size:1.05rem;">
+      <div class="badge" id="submit-vibe-badge"></div>
+      <div id="submit-vibe-text"></div>
+    </div>
+    <p class="hint" id="submit-hint"></p>
+    <div id="submit-hand"></div>
+    <button class="btn-primary" id="confirm-submit-btn" disabled>Confirm submission</button>
+  </section>
+
+  <!-- JUDGE PICK -->
+  <section id="screen-judge-pick" class="screen">
+    <div class="top-bar">
+      <span>Round <span id="pick-round-num"></span></span>
+      <span><span id="pick-judge-name"></span> is judging</span>
+    </div>
+    <div class="vibe-card" style="font-size:1.05rem;">
+      <div id="pick-vibe-text"></div>
+    </div>
+    <p class="hint">Pass back to the judge. Read each one aloud, then tap the winner.</p>
+    <div id="submissions-list"></div>
+  </section>
+
+  <!-- ROUND RESULT -->
+  <section id="screen-round-result" class="screen">
+    <div class="winner-banner">
+      <div class="trophy">🏆</div>
+      <h2 id="round-winner-name"></h2>
+      <p id="round-winner-text"></p>
+    </div>
+    <div class="scoreboard" id="round-scoreboard"></div>
+    <button class="btn-primary" id="next-round-btn">Next round</button>
+  </section>
+
+  <!-- END -->
+  <section id="screen-end" class="screen">
+    <div class="winner-banner">
+      <div class="trophy">👑</div>
+      <h2 id="final-winner-name"></h2>
+      <p>wins Say Less!</p>
+    </div>
+    <div class="scoreboard" id="final-scoreboard"></div>
+    <button class="btn-primary" id="play-again-btn">Play again</button>
+  </section>
+
+</div>
+
+<script src="cards.js"></script>
+<script src="shared/gameLogic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

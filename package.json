@@ -1,0 +1,15 @@
+{
+  "name": "say-less",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Say Less — a fill-in-the-blank party game. Local pass-and-play plus online multiplayer via Netlify Functions.",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.7.9"
+  },
+  "devDependencies": {
+    "netlify-cli": "^26.2.0"
+  }
+}
