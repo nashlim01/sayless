@@ -56,6 +56,10 @@ For real animated GIFs: grab a free API key at [developers.giphy.com](https://de
 
 The key is only ever read server-side by `netlify/functions/gif-search.js` — it's never sent to the browser, never committed to git. The client just calls `/.netlify/functions/gif-search?q=...` and gets back a URL (or `null`, which falls back to the text/emoji card).
 
+## Background music
+
+Both modes play a looping background track with a speaker toggle (top-right corner, on every screen) to mute/unmute — the preference is remembered across reloads and between the two modes. Browsers block audio-with-sound until the player has interacted with the page at least once; the music starts automatically on that first click/tap if it's not muted.
+
 ## Not built yet (house rule variants, from the design doc)
 
 - Rando Cardrissian, Aura Multiplier Round, Packs Roulette, Silent Judge — see `~/Downloads/say-less-game-design.md` for the full design doc.
@@ -71,3 +75,4 @@ The key is only ever read server-side by `netlify/functions/gif-search.js` — i
 - `netlify/functions/room.js` — online room lifecycle (create/join/state/actions), backed by Netlify Blobs
 - `netlify/functions/gif-search.js` — Giphy proxy, keeps the API key server-side
 - `netlify.toml`, `package.json` — Netlify Functions config + dependencies (`@netlify/blobs`)
+- `music.js`, `assets/audio/` — background music + mute toggle, shared by both modes
