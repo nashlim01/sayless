@@ -84,7 +84,7 @@ input[type="text"] {
 }
 input[type="text"]:focus { outline: 2px solid var(--accent-2); }
 
-button {
+button, a.btn-primary, a.btn-secondary {
   font-family: inherit;
   font-size: 0.95rem;
   border: none;
@@ -93,8 +93,12 @@ button {
   cursor: pointer;
   font-weight: 600;
   transition: transform .08s ease, filter .15s ease;
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+  box-sizing: border-box;
 }
-button:active { transform: scale(0.97); }
+button:active, a.btn-primary:active, a.btn-secondary:active { transform: scale(0.97); }
 button:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .btn-primary {
